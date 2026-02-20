@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Ganancia</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --ok: #047857;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111827;
+          --card: #1f2937;
+          --text: #f9fafb;
+          --muted: #9ca3af;
+          --accent: #3b82f6;
+          --accent-hover: #60a5fa;
+          --ok: #34d399;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: min(100%, 420px);
+        background: var(--card);
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        padding: 24px;
+      }
+
+      h1 {
+        margin: 0 0 16px;
+        font-size: 1.35rem;
+      }
+
+      p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.95rem;
+      }
+
+      input {
+        width: 100%;
+        margin-bottom: 14px;
+        border: 1px solid #c7cdd6;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 1rem;
+      }
+
+      button {
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        padding: 11px 14px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: var(--accent-hover);
+      }
+
+      .resultado {
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: 8px;
+        background: rgba(37, 99, 235, 0.08);
+      }
+
+      .valor {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--ok);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Calculadora de Ganancia</h1>
+      <p>Ingresa tus ventas y costos para conocer la ganancia neta y el margen.</p>
+
+      <label for="ventas">Ventas totales ($)</label>
+      <input id="ventas" type="number" min="0" step="0.01" placeholder="Ej: 2500" />
+
+      <label for="costos">Costos totales ($)</label>
+      <input id="costos" type="number" min="0" step="0.01" placeholder="Ej: 1700" />
+
+      <button id="calcular">Calcular ganancia</button>
+
+      <section class="resultado" id="resultado" aria-live="polite">
+        <div>Ganancia neta: <span class="valor" id="ganancia">$0.00</span></div>
+        <div>Margen de ganancia: <span class="valor" id="margen">0%</span></div>
+      </section>
+    </main>
+
+    <script>
+      const ventasInput = document.getElementById('ventas');
+      const costosInput = document.getElementById('costos');
+      const gananciaEl = document.getElementById('ganancia');
+      const margenEl = document.getElementById('margen');
+      const btn = document.getElementById('calcular');
+
+      const formatoMoneda = new Intl.NumberFormat('es-ES', {
+        style: 'currency',
+        currency: 'USD',
+      });
+
+      btn.addEventListener('click', () => {
+        const ventas = Number(ventasInput.value || 0);
+        const costos = Number(costosInput.value || 0);
+        const ganancia = ventas - costos;
+        const margen = ventas > 0 ? (ganancia / ventas) * 100 : 0;
+
+        gananciaEl.textContent = formatoMoneda.format(ganancia);
+        margenEl.textContent = `${margen.toFixed(2)}%`;
+      });
+    </script>
+  </body>
+</html>
